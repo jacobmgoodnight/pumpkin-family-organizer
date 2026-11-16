@@ -1,0 +1,12 @@
+# Local secrets: Supabase function env files, VAPID/worker keys, tokens
+.env
+.env.*
+!.env.example
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+# Tooling and OS files
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
