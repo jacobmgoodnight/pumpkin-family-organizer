@@ -49,8 +49,11 @@ privileges section.
 
 ### Apply order
 
-1. Deploy the updated `pumpkin-profile-invites` Edge Function first. It works with
-   or without the index:
+Either order is safe. The updated function works with or without the index. The
+currently deployed function also works with it: a rare simultaneous double-create
+gets a retryable "Unable to complete this request" instead of a second live link.
+
+1. Deploy the updated `pumpkin-profile-invites` Edge Function:
    `supabase functions deploy pumpkin-profile-invites --no-verify-jwt --project-ref wljddcebgmqzrgxjebkn`
 2. Apply the migration (SQL editor or `supabase db push`).
 3. Re-run the security advisor and `schema-audit.sql`.
