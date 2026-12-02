@@ -44,3 +44,7 @@ This snapshot documents the live schema **but is not a complete executable SQL m
 **Verified security:** RLS enabled, **zero** client RLS policies, **zero** grants to `anon`, `authenticated` or `PUBLIC`. Access occurs only inside the scoped Supabase Edge Function with a server-held service credential. This no-policy arrangement is intentional and causes an expected INFO linter finding.
 
 Raw invitation tokens are never stored in Postgres, only SHA-256 hashes. Do not insert a client policy or public SELECT grant; do not treat the production table as a general sign-in system.
+
+## Pending hardening (December 2, 2026)
+
+`migrations/20261202120000_security_hardening.sql` adds the partial unique index `pc_profile_invites_one_live_per_person` and removes `anon` and `TRUNCATE`/`REFERENCES`/`TRIGGER` privileges from the family tables. It has **not** been applied to the live project yet; see [MIGRATIONS.md](MIGRATIONS.md).

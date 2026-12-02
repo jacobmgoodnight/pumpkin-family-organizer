@@ -5,20 +5,23 @@ import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import vm from "node:vm";
 import {guestSearchScore} from "../guest-search.js";
+import {catalogConstant} from "../scripts/catalog-source.mjs";
 
 const file=name=>readFileSync(new URL("../"+name,import.meta.url),"utf8");
-const html=file("index.html"),sync=file("family-sync.js"),features=file("family-features.js");
-const inlineStart=html.indexOf("<script>",html.indexOf("const VISUAL_CAPTIONS")-100);
-const inline=html.slice(html.indexOf("<script>")+8,html.indexOf("</script>",html.indexOf("<script>")));
+// The organizer page is index.html plus the classic scripts it loads in order:
+// catalog-data.js (built-in catalog constants) and organizer.js (app code).
+// Assertions that look for markup or code search the three together.
+const page=file("index.html"),catalogData=file("catalog-data.js"),inline=file("organizer.js");
+const html=page+"\n"+catalogData+"\n"+inline;
+const sync=file("family-sync.js"),features=file("family-features.js");
 function catalog(name){
- const begin=html.indexOf("const "+name+"=[");
- assert.ok(begin>0,"missing "+name);
- const from=html.indexOf("[",begin),end=html.indexOf("];",from);
- assert.ok(end>from,"missing end of "+name);
- return JSON.parse(html.slice(from,end+1));
+ const value=catalogConstant(name,catalogData);
+ assert.ok(Array.isArray(value),"missing "+name);
+ return value;
 }
 test("JavaScript parses without a build or secrets",()=>{
  assert.doesNotThrow(()=>new vm.Script(inline));
+ assert.doesNotThrow(()=>new vm.Script(catalogData));
  for(const path of ["family-sync.js","family-features.js","search-suggestions.js","pdf-preview.js","supabase/functions/pumpkin-image-search/index.ts"]){
    if(path.endsWith(".ts"))continue; // Deno types require the Edge runtime
    assert.doesNotThrow(()=>execFileSync(process.execPath,["--check",fileURLToPath(new URL("../"+path,import.meta.url))]));

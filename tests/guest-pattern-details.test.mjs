@@ -1,14 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {catalogConstant} from '../scripts/catalog-source.mjs';
 
 test('guest details preserve organizer themes and catalog values',()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const marker='const TEMPLATE_METADATA=';
- const begin=html.indexOf(marker)+marker.length;
- assert.ok(begin>=marker.length,'organizer metadata exists');
- const end=html.indexOf('};',begin)+1;
- const metadata=JSON.parse(html.slice(begin,end));
+ const metadata=catalogConstant('TEMPLATE_METADATA');
+ assert.ok(Object.keys(metadata).length>0,'organizer metadata exists');
  const catalog=JSON.parse(readFileSync(new URL('../guest-catalog.json',import.meta.url),'utf8'));
  const actual=JSON.parse(readFileSync(new URL('../guest-pattern-details.json',import.meta.url),'utf8'));
  const expected={};

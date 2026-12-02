@@ -1,4 +1,5 @@
 import {findBrowser} from "./browser-executable.mjs";
+import {allowTestDrivers} from './test-page.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -47,7 +48,7 @@ test('private links are remembered per person, never guessed, and recover from f
   if(pathname==='/guest-search-metadata.json'){res.writeHead(200,{'Content-Type':'application/json'});res.end('{}');return;}
   try{
    let data=readFileSync(path.join(root,pathname==='/'?'guest.html':pathname.slice(1)));
-   if(pathname==='/guest.html')data=Buffer.from(data.toString().replace('<script type="module" src="guest.js','<script>window.PUMPKIN_CLOUD_CONFIG={url:location.origin,publishableKey:"test"};</script><script type="module" src="guest.js'));
+   if(pathname==='/guest.html')data=Buffer.from(allowTestDrivers(data.toString()).replace('<script type="module" src="guest.js','<script>window.PUMPKIN_CLOUD_CONFIG={url:location.origin,publishableKey:"test"};</script><script type="module" src="guest.js'));
    res.writeHead(200,{'Content-Type':pathname.endsWith('.js')?'text/javascript':pathname.endsWith('.css')?'text/css':'text/html'});res.end(data);
   }catch{res.writeHead(404);res.end();}
  });

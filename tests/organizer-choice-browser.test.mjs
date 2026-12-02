@@ -1,4 +1,5 @@
 import {findBrowser} from './browser-executable.mjs';
+import {allowTestDrivers} from './test-page.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -81,7 +82,7 @@ test('organizer protects final picks and supports safe undo', {skip:!browser&&'N
    // This is a local-only UI fixture. Prevent the deferred family-sync module from
    // gating the organizer after the driver's first await or contacting Supabase.
    let data=pathname==='/cloud-config.js'?Buffer.from('window.PUMPKIN_CLOUD_CONFIG=null;'):readFileSync(path.join(root,pathname.slice(1)));
-   if(pathname==='/index.html')data=Buffer.from(data.toString().replace('</body>',driver+'</body>'));
+   if(pathname==='/index.html')data=Buffer.from(allowTestDrivers(data.toString()).replace('</body>',driver+'</body>'));
    res.setHeader('Content-Type',pathname.endsWith('.js')?'text/javascript':pathname.endsWith('.css')?'text/css':'text/html');res.end(data);
   }catch{res.writeHead(404);res.end();}
  });

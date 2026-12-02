@@ -1,4 +1,5 @@
 import {findBrowser} from "./browser-executable.mjs";
+import {allowTestDrivers} from './test-page.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -230,8 +231,8 @@ function fixtureServer(driverScript='') {
   const file = path.join(root, pathname === '/' ? 'guest.html' : pathname.slice(1));
   try {
    let content = readFileSync(file);
-   if (pathname === '/guest.html') content = Buffer.from(content.toString().replace(/<script type="module" src="guest\.js/, setup+'<script type="module" src="guest.js').replace('</body>',driverScript+'</body>'));
-   if (pathname === '/index.html') content = Buffer.from(content.toString().replace('</body>',driverScript+'</body>'));
+   if (pathname === '/guest.html') content = Buffer.from(allowTestDrivers(content.toString()).replace(/<script type="module" src="guest\.js/, setup+'<script type="module" src="guest.js').replace('</body>',driverScript+'</body>'));
+   if (pathname === '/index.html') content = Buffer.from(allowTestDrivers(content.toString()).replace('</body>',driverScript+'</body>'));
    res.setHeader('Content-Type', pathname.endsWith('.js') ? 'text/javascript' : pathname.endsWith('.css') ? 'text/css' : pathname.endsWith('.json') ? 'application/json' : 'text/html');
    res.end(content);
   } catch { res.writeHead(404);res.end(); }

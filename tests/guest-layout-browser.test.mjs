@@ -1,4 +1,5 @@
 import { findBrowser } from './browser-executable.mjs';
+import {allowTestDrivers} from './test-page.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -29,7 +30,7 @@ function checkLayout(width) {
    checks.identityOneRow=innerWidth<=600 || Math.abs(rect('switch-person').top-rect('identity-heading').top)<12;
    const result=document.createElement('pre');result.id='layout-result';result.textContent=JSON.stringify(checks);document.body.append(result);
   </script>`;
-  const html=readFileSync(path.join(root,'guest.html'),'utf8')
+  const html=allowTestDrivers(readFileSync(path.join(root,'guest.html'),'utf8'))
    .replace('<head>','<head><base href="'+pathToFileURL(root+path.sep).href+'">')
    .replace(/<script\b[^>]*><\/script>/g,'')
    .replace('</body>',driver+'</body>');

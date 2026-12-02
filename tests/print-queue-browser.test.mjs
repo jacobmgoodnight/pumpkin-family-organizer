@@ -1,4 +1,5 @@
 import {findBrowser} from './browser-executable.mjs';
+import {allowTestDrivers} from './test-page.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -34,7 +35,7 @@ const driver=`<script>
 test('family print queue shows actionable original status and opens family originals', {skip:!browser&&'No Chromium-compatible browser found',timeout:90000},async()=>{
  const server=createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
-  try{let data=readFileSync(path.join(root,pathname.slice(1)));if(pathname==='/index.html')data=Buffer.from(data.toString().replace('</body>',driver+'</body>'));
+  try{let data=readFileSync(path.join(root,pathname.slice(1)));if(pathname==='/index.html')data=Buffer.from(allowTestDrivers(data.toString()).replace('</body>',driver+'</body>'));
    res.setHeader('Content-Type',pathname.endsWith('.js')?'text/javascript':pathname.endsWith('.css')?'text/css':'text/html');res.end(data);
   }catch{res.writeHead(404);res.end();}
  });
