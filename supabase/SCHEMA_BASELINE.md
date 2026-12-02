@@ -47,4 +47,4 @@ Raw invitation tokens are never stored in Postgres, only SHA-256 hashes. Do not 
 
 ## Pending hardening (December 2, 2026)
 
-`migrations/20261202120000_security_hardening.sql` adds the partial unique index `pc_profile_invites_one_live_per_person` and removes `anon` and `TRUNCATE`/`REFERENCES`/`TRIGGER` privileges from the family tables. It has **not** been applied to the live project yet; see [MIGRATIONS.md](MIGRATIONS.md).
+`migrations/20261202141157_security_hardening.sql` adds the partial unique index `pc_profile_invites_one_live_per_person` and removes `anon` and `TRUNCATE`/`REFERENCES`/`TRIGGER` privileges from the family tables. It was applied to the live project on December 2, 2026; see [MIGRATIONS.md](MIGRATIONS.md). The live audit that day confirmed RLS on all ten `pc_*` tables, owner-only (`auth.uid() = user_id`) policies, no `anon` grants, and private buckets whose storage policies are limited to the owner's `<uid>/` folder.

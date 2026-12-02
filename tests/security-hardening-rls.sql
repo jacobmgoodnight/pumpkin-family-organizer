@@ -1,5 +1,5 @@
 -- Run only in a disposable PostgreSQL database as a superuser, never production.
--- Exercises supabase/migrations/20261202120000_security_hardening.sql against
+-- Exercises supabase/migrations/20261202141157_security_hardening.sql against
 -- stand-in family tables built from supabase/SCHEMA_BASELINE.md, with Supabase's
 -- default "grant all to anon, authenticated" privileges, and checks that one
 -- household can never read or change another household's rows.
@@ -84,9 +84,9 @@ create temporary table before_counts as
   union all select 'invites', count(*) from public.pc_profile_invites
   union all select 'people', count(*) from public.pc_people;
 
-\ir ../supabase/migrations/20261202120000_security_hardening.sql
+\ir ../supabase/migrations/20261202141157_security_hardening.sql
 -- Idempotent: applying it twice is harmless.
-\ir ../supabase/migrations/20261202120000_security_hardening.sql
+\ir ../supabase/migrations/20261202141157_security_hardening.sql
 
 create function public.test_assert(ok boolean, message text) returns void
 language plpgsql as $$

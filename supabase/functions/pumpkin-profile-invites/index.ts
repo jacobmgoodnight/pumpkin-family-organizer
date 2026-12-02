@@ -128,7 +128,7 @@ Deno.serve(async(request)=>{
      // Replace prior links for this person: never leave older live tokens.
      const {error:revokeError}=await admin.from("pc_profile_invites").update({revoked_at:created.toISOString()}).eq("owner_id",uid).eq("person_id",personId).is("revoked_at",null);
      if(revokeError)throw revokeError;
-     // The one-live-link-per-person index (migration 20261202120000) rejects an insert
+     // The one-live-link-per-person index (migration 20261202141157) rejects an insert
      // that raced another create for the same person; revoke and retry once.
      for(let attempt=0;attempt<2;attempt++){
        const secret=key(),hash=await digest(secret);

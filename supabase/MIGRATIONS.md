@@ -8,12 +8,21 @@ automatically, and CI only runs them against a disposable PostgreSQL container.
 | --- | --- | --- |
 | `20261106200416_builtin_originals.sql` | Creates `pc_builtin_originals` with owner-only RLS | Applied |
 | `20261115013756_builtin_originals_tighten_grants.sql` | Revokes `TRUNCATE`/`REFERENCES`/`TRIGGER` on it | Applied |
-| `20261202120000_security_hardening.sql` | See below | **Not yet applied** |
+| `20261104180736_add_family_search_feedback` | `search-feedback.sql` (applied from the SQL editor) | Applied |
+| `20261202141157_security_hardening.sql` | See below | Applied December 2, 2026 |
 
-## 20261202120000_security_hardening.sql
+## 20261202141157_security_hardening.sql
 
 Additive and idempotent. It changes privileges and adds one index. **It never
 inserts, updates or deletes rows.**
+
+**Applied to the live project on December 2, 2026** (recorded as version
+`20261202141157`). The pre-check found no duplicate live links. A read-only audit
+just before applying showed that the live grants were already tight: no `anon`
+privileges and no `TRUNCATE`/`REFERENCES`/`TRIGGER` on any family table. So in
+production only the unique index is new; the rest guards future tables and fresh
+environments. After applying, the security advisor lists only the expected
+`rls_enabled_no_policy` (invitations, by design) and leaked-password protection.
 
 1. On every `public.pc_*` table: revokes `TRUNCATE`, `REFERENCES` and `TRIGGER`
    from `public`, `anon` and `authenticated` (Supabase grants these by default;
