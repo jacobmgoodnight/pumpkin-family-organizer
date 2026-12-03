@@ -4,12 +4,41 @@ Migrations in `supabase/migrations/` are applied by hand to the live project
 (`wljddcebgmqzrgxjebkn`) after review. Nothing in this repository applies them
 automatically, and CI only runs them against a disposable PostgreSQL container.
 
-| Migration | What it does | Status |
+| File | What it does | Status |
 | --- | --- | --- |
-| `20261106200416_builtin_originals.sql` | Creates `pc_builtin_originals` with owner-only RLS | Applied |
-| `20261115013756_builtin_originals_tighten_grants.sql` | Revokes `TRUNCATE`/`REFERENCES`/`TRIGGER` on it | Applied |
-| `20261104180736_add_family_search_feedback` | `search-feedback.sql` (applied from the SQL editor) | Applied |
-| `20261202141157_security_hardening.sql` | See below | Applied December 2, 2026 |
+| `schema/baseline.sql` | The seven original family tables, their RLS policies, grants and Realtime publication (created before migrations were tracked) | Live; snapshot, never re-run |
+| `schema/storage-baseline.sql` | The two private buckets and their owner-folder storage policies | Live; snapshot, never re-run |
+| `migrations/20261104180736_add_family_search_feedback.sql` | Search-correction feedback and overrides (formerly `supabase/search-feedback.sql`) | Applied |
+| `migrations/20261106200416_builtin_originals.sql` | Creates `pc_builtin_originals` with owner-only RLS | Applied |
+| `migrations/20261115013756_builtin_originals_tighten_grants.sql` | Revokes `TRUNCATE`/`REFERENCES`/`TRIGGER` on it | Applied |
+| `migrations/20261202141157_security_hardening.sql` | See below | Applied December 2, 2026 |
+
+## Schema baseline and drift check
+
+`schema/baseline.sql` and `schema/storage-baseline.sql` were captured from the
+live catalog on December 3, 2026, using read-only queries. They are snapshots
+for disposable databases only. The tables already exist in production, which is
+also why they are not in `migrations/` (where `supabase db push` would try to
+create them again).
+
+Replaying `schema/baseline.sql` and then every migration in version order
+reproduces the live public schema exactly. On December 3, 2026 the
+`schema/fingerprint.sql` hashes of the rebuilt schema and of production were
+identical in all six sections (57 columns, 51 constraints, 21 indexes,
+31 policies, 101 grants, RLS on 10 tables). CI rebuilds the schema on
+PostgreSQL 17, the same major version as production, and fails if the
+fingerprint differs from `tests/schema-fingerprint.expected`.
+
+**When you change the schema:**
+1. Add a migration to `migrations/`.
+2. Add its `\ir` line to `tests/security-hardening-rls.sql`, in version order.
+3. Apply it to production, then rename the file to the version Supabase recorded.
+4. Run `schema/fingerprint.sql` on production (read-only) and paste the output
+   into `tests/schema-fingerprint.expected`.
+
+**To check for drift at any time,** run `schema/fingerprint.sql` in the SQL editor
+and compare it with `tests/schema-fingerprint.expected`. Any difference means a
+change was made in the dashboard but not recorded here.
 
 ## 20261202141157_security_hardening.sql
 

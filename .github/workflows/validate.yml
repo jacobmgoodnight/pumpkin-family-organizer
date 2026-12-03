@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:15
+        image: postgres:17 # same major version as the live project
         env:
           POSTGRES_PASSWORD: test-only-password
         ports:
@@ -30,12 +30,14 @@ jobs:
         env:
           PGPASSWORD: test-only-password
         run: psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/builtin-originals-rls.sql
-      - name: Exercise security hardening migration and cross-household isolation
+      - name: Rebuild the live schema from baseline and migrations, check isolation and drift
         env:
           PGPASSWORD: test-only-password
         run: |
           createdb -h localhost -U postgres hardening
           psql -h localhost -U postgres -d hardening -v ON_ERROR_STOP=1 -f tests/security-hardening-rls.sql
+          psql -h localhost -U postgres -d hardening -v ON_ERROR_STOP=1 -At -F' ' -f supabase/schema/fingerprint.sql > fingerprint.actual
+          diff -u tests/schema-fingerprint.expected fingerprint.actual
 
   smoke:
     env:
