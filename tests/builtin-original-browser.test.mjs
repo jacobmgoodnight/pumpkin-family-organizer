@@ -1,4 +1,5 @@
 import {findBrowser} from './browser-executable.mjs';
+import {allowTestDrivers} from './test-page.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -120,8 +121,8 @@ async function journey(page,driver,variant=''){
    if(pathname==='/mock-supabase.js'){res.setHeader('Content-Type','text/javascript');res.end(variant?"export const createClient=()=>({auth:{getSession:()=>new Promise(()=>{}),onAuthStateChange(){}}});":"export const createClient=()=>({auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange(){}}});");return}
    if(pathname==='/mock-builtin.js'){res.setHeader('Content-Type','text/javascript');res.end("export const createBuiltinOriginals=()=>({refresh:async()=>{},has:()=>true,save:async()=>{if(window.__originalError==='defer')return await new Promise(resolve=>window.__resolveOriginalSave=resolve);throw Object.assign(Error('secret backend detail'),{code:window.__originalError==='conflict'?'ORIGINAL_CONFLICT':'OTHER'})},remove:async()=>{throw Object.assign(Error('secret backend detail'),{code:'ORIGINAL_CONFLICT'})}});");return}
    let data=readFileSync(path.join(root,pathname.slice(1)));
-   if(pathname==='/index.html')data=Buffer.from(data.toString().replace('</body>',driver+'</body>'));
-   if(pathname==='/guest.html')data=Buffer.from(data.toString().replace('<script type="module" src="guest.js',guestSetup+'<script type="module" src="guest.js').replace('</body>',driver+'</body>'));
+   if(pathname==='/index.html')data=Buffer.from(allowTestDrivers(data.toString()).replace('</body>',driver+'</body>'));
+   if(pathname==='/guest.html')data=Buffer.from(allowTestDrivers(data.toString()).replace('<script type="module" src="guest.js',guestSetup+'<script type="module" src="guest.js').replace('</body>',driver+'</body>'));
    if(pathname==='/family-sync.js'){
     let source=data.toString().replace('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm','./mock-supabase.js');
     if(variant)source=source.replace('let client=null,owner=null','let client=null,owner="test-owner"').replace(/\.\/builtin-originals\.js\?v=[a-z0-9]+/,'./mock-builtin.js');

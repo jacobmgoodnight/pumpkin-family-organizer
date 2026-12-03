@@ -7,7 +7,12 @@ This is a lightweight GitHub Pages static app. **Do not replace its embedded cat
 ## Frontend and deployment
 
 - GitHub Pages serves **main / root**. There is no build step or framework migration.
-- `index.html` embeds catalog data and the core browser script. It currently exceeds 1.2 MB. Preserve IDs and source paths when editing. The catalog should eventually move into a separately cacheable static asset after regression testing.
+- `index.html` (about 44 KB) holds the organizer markup and styles only. It loads, in order and without `defer`/`async`:
+  1. `search-core.js` – shared search scoring.
+  2. `catalog-data.js` (about 1.2 MB, cached separately) – the built-in catalog constants `VISUAL_CAPTIONS`, `SEARCH_KEYWORDS`, `zombieCatalog`, `TEMPLATE_METADATA` and `BUILT_IN_EXTRAS`, one JSON literal per line. Preserve IDs, names, template paths and thumbnail paths when editing. After changing it, run `node scripts/export-guest-search.mjs` and `node scripts/export-guest-details.mjs`, and bump its `?v=` in `index.html`.
+  3. `organizer.js` – the organizer application (formerly the inline script). Its top-level declarations read the catalog constants as shared globals, exactly as when everything was inline.
+  `tests/organizer-page-browser.test.mjs` pins the catalog IDs/paths and the organizer's search results to fingerprints taken from the original single-file page; a change there must be intentional.
+- Both pages declare a Content-Security-Policy `<meta>` tag. Scripts may load only from this site, `cdn.jsdelivr.net` (supabase-js) and `cdnjs.cloudflare.com` (PDF.js); inline scripts, plugins and `<base>` changes are refused. Do not add inline `<script>` blocks or `on…=` attributes; put code in a `.js` file. If a new CDN is needed, add it to the policy and to `tests/csp-browser.test.mjs`.
 - `family-sync.js` handles authentication, realtime, signed thumbnail URLs, print locator and a local account-scoped sync outbox.
 - `family-features.js` handles online discovery, private imports and metadata updates.
 - `search-suggestions.js` provides local autocomplete, no external API calls.
@@ -25,7 +30,9 @@ Required tables: `pc_accounts`, `pc_people`, `pc_choices`, `pc_imports`, `pc_web
 
 For image discovery, configure the private Edge Function secret **`SERPAPI_KEY`** under **Edge Functions → Secrets**. The deployed function deliberately uses `verify_jwt: false` at the gateway and **manually checks the Bearer token, user and family account internally**. Do not disable or remove those function-level checks. The function returns up to 48 images, and the client reveals them in groups of 12. Searches are explicitly initiated and rate limited.
 
-The live project has a **Leaked Password Protection Disabled** security advisory. Where supported by the Supabase Auth plan, enable leaked-password protection in Auth settings and recheck the advisor: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
+The live project has a **Leaked Password Protection Disabled** security advisory. This is a dashboard setting, not code: **Authentication → Providers → Email → Prevent use of leaked passwords** (it checks new passwords against the HaveIBeenPwned Pwned Passwords range API). Supabase offers it only on the **Pro plan and above**; on the Free plan the advisory cannot be cleared and is an accepted risk. Mitigations already in place: password sign-in is for the one parent account only (no open sign-ups, `shouldCreateUser:false`), the app requires at least 12 characters before calling `updateUser`, and the email-link method remains available. If the plan allows, also set the minimum length to 12 in the same screen so the server enforces what the app asks for, then recheck the advisor. See https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
+
+Database migrations, their pre-checks and rollback are documented in [supabase/MIGRATIONS.md](supabase/MIGRATIONS.md).
 
 See [schema inventory](supabase/SCHEMA_BASELINE.md) for inspected columns, constraints, private storage requirements and limits. **Do not blindly run new table-creation SQL against production.** No table migrations were applied during the October 29 improvement pass.
 

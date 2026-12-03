@@ -2,12 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {guestSearchScore as score} from '../guest-search.js';
+import {catalogConstant} from '../scripts/catalog-source.mjs';
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const catalog=JSON.parse(read('guest-catalog.json'));
 const meta=JSON.parse(read('guest-search-metadata.json'));
-const html=read('index.html');
-function object(name){const marker=`const ${name}=`;const begin=html.indexOf(marker)+marker.length;return JSON.parse(html.slice(begin,html.indexOf('};',begin)+1));}
-const visual=object('VISUAL_CAPTIONS'),keywords=object('SEARCH_KEYWORDS');
+const visual=catalogConstant('VISUAL_CAPTIONS'),keywords=catalogConstant('SEARCH_KEYWORDS');
 test('private search metadata matches organizer data without changing the catalog',()=>{
  assert.equal(catalog.length,2053);
  for(const row of catalog){

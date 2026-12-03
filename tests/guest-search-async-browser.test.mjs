@@ -1,4 +1,5 @@
 import {findBrowser} from "./browser-executable.mjs";
+import {allowTestDrivers} from './test-page.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -57,7 +58,7 @@ test('slow search metadata enriches an already-open private gallery', {skip:!bro
   const pathname=new URL(req.url,'http://localhost').pathname;
   try{
    let data=readFileSync(path.join(root,pathname==='/'?'guest.html':pathname.slice(1)));
-   if(pathname==='/guest.html')data=Buffer.from(data.toString().replace('<script type="module" src="guest.js',fixture+'<script type="module" src="guest.js').replace('</body>',driver+'</body>'));
+   if(pathname==='/guest.html')data=Buffer.from(allowTestDrivers(data.toString()).replace('<script type="module" src="guest.js',fixture+'<script type="module" src="guest.js').replace('</body>',driver+'</body>'));
    res.writeHead(200,{'Content-Type':pathname.endsWith('.js')?'text/javascript':pathname.endsWith('.css')?'text/css':'text/html'});res.end(data);
   }catch{res.writeHead(404);res.end();}
  });

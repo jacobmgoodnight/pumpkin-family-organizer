@@ -102,7 +102,7 @@ The locally repaired `START_HERE.html` and any repair ZIPs distributed outside t
 
 ## Security and architecture
 
-- **Frontend:** Static `index.html`, `family-sync.js`, `family-features.js`, `pdf-preview.js`, `search-suggestions.js` and `cloud-config.js`, hosted on GitHub Pages (public source).
+- **Frontend:** Static `index.html` (with `catalog-data.js` and `organizer.js`), `family-sync.js`, `family-features.js`, `pdf-preview.js`, `search-suggestions.js` and `cloud-config.js`, hosted on GitHub Pages (public source).
 - **Cloud:** Supabase Auth, account-scoped Postgres RLS on `pc_accounts`, `pc_people`, `pc_choices`, `pc_imports`, `pc_web_ideas`, and `pc_search_logs`; realtime publication for the family-facing choice/import tables.
 - **Storage:** Both `pc-previews` and `pc-family-imports` are **private** and use account-scoped object paths; signed URLs have time limits.
 - **Image discovery:** Deployed `pumpkin-image-search` Edge Function calls SerpApi server-side, with a server-held `SERPAPI_KEY`. It uses gateway `verify_jwt: false` with **manual user token and family-account verification inside the function**; do not remove those internal checks.

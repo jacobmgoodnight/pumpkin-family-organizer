@@ -29,7 +29,7 @@ function endpoint(lookup){
 function request(){
  return new Request('https://example.invalid/functions/v1/pumpkin-profile-invites',{
   method:'POST',headers:{'content-type':'application/json'},
-  body:JSON.stringify({action:'choice',token:'A'.repeat(43),templateId:'test',favorite:true,finalPick:false})
+  body:JSON.stringify({action:'choice',token:'A'.repeat(43),templateId:'ccd5c6ea6de81bc1',favorite:true,finalPick:false})
  });
 }
 test('invitation database errors are retryable rather than invalidating remembered access',supported,async()=>{
@@ -50,6 +50,6 @@ test('a valid invitation can still save its choice',supported,async()=>{
  const app=endpoint({data:{owner_id:'owner',person_id:'person',expires_at:'2099-01-01T00:00:00Z'},error:null});
  const response=await app.handler(request());
  assert.equal(response.status,200);
- assert.deepEqual(await response.json(),{ok:true,templateId:'test',favorite:true,finalPick:false});
+ assert.deepEqual(await response.json(),{ok:true,templateId:'ccd5c6ea6de81bc1',favorite:true,finalPick:false});
  assert.equal(app.choiceWrites,1);
 });

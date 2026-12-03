@@ -1,0 +1,11 @@
+# Local secrets and Supabase CLI state must never be committed.
+.env
+.env.*
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+*.pem
+*.key
+# Tooling output
+node_modules/
+.DS_Store

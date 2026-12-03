@@ -1,15 +1,8 @@
 // Keep the private gallery's search metadata in sync with the organizer.
-// Run after changing VISUAL_CAPTIONS or SEARCH_KEYWORDS in index.html.
-import {readFileSync, writeFileSync} from 'node:fs';
-const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-function object(name){
- const start=html.indexOf(`const ${name}=`);
- if(start<0)throw Error(`Missing ${name}`);
- const begin=start+`const ${name}=`.length;
- const end=html.indexOf('};',begin)+1;
- return JSON.parse(html.slice(begin,end));
-}
-const visuals=object('VISUAL_CAPTIONS'),keywords=object('SEARCH_KEYWORDS');
+// Run after changing VISUAL_CAPTIONS or SEARCH_KEYWORDS in catalog-data.js.
+import {writeFileSync} from 'node:fs';
+import {catalogConstant} from './catalog-source.mjs';
+const visuals=catalogConstant('VISUAL_CAPTIONS'),keywords=catalogConstant('SEARCH_KEYWORDS');
 const metadata={};
 for(const id of new Set([...Object.keys(visuals),...Object.keys(keywords)])){
  const visual=visuals[id];

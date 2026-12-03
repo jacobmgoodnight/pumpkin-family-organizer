@@ -1,13 +1,8 @@
 // Export organizer themes and existing catalog levels, without local original paths.
-// Re-run when TEMPLATE_METADATA changes.
+// Re-run when TEMPLATE_METADATA in catalog-data.js changes.
 import {readFileSync,writeFileSync} from 'node:fs';
-const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const start=html.indexOf('const TEMPLATE_METADATA=');
-if(start<0)throw Error('Missing TEMPLATE_METADATA');
-const begin=start+'const TEMPLATE_METADATA='.length;
-const end=html.indexOf('};',begin)+1;
-if(!end)throw Error('Invalid TEMPLATE_METADATA');
-const metadata=JSON.parse(html.slice(begin,end));
+import {catalogConstant} from './catalog-source.mjs';
+const metadata=catalogConstant('TEMPLATE_METADATA');
 const catalog=JSON.parse(readFileSync(new URL('../guest-catalog.json',import.meta.url),'utf8'));
 const details={};
 for(const item of catalog){
