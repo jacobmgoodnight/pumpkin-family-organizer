@@ -32,7 +32,7 @@ For image discovery, configure the private Edge Function secret **`SERPAPI_KEY`*
 
 The live project has a **Leaked Password Protection Disabled** security advisory. This is a dashboard setting, not code: **Authentication → Providers → Email → Prevent use of leaked passwords** (it checks new passwords against the HaveIBeenPwned Pwned Passwords range API). Supabase offers it only on the **Pro plan and above**; on the Free plan the advisory cannot be cleared and is an accepted risk. Mitigations already in place: password sign-in is for the one parent account only (no open sign-ups, `shouldCreateUser:false`), the app requires at least 12 characters before calling `updateUser`, and the email-link method remains available. If the plan allows, also set the minimum length to 12 in the same screen so the server enforces what the app asks for, then recheck the advisor. See https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
 
-Database migrations, their pre-checks and rollback are documented in [supabase/MIGRATIONS.md](supabase/MIGRATIONS.md).
+Database migrations, their pre-checks and rollback are documented in [supabase/MIGRATIONS.md](supabase/MIGRATIONS.md). The full schema is version-controlled as `supabase/schema/baseline.sql` plus the migrations; CI rebuilds it and fails on drift from the live fingerprint.
 
 See [schema inventory](supabase/SCHEMA_BASELINE.md) for inspected columns, constraints, private storage requirements and limits. **Do not blindly run new table-creation SQL against production.** No table migrations were applied during the October 29 improvement pass.
 

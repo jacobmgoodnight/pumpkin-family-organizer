@@ -1,5 +1,7 @@
 # Inspected Supabase schema baseline — October 29, 2026
 
+> **Superseded by an executable baseline (December 3, 2026).** `schema/baseline.sql`, `schema/storage-baseline.sql` and `migrations/` now reproduce the live schema exactly. CI checks this with `schema/fingerprint.sql`; see [MIGRATIONS.md](MIGRATIONS.md). The notes below are kept for their explanations.
+
 **Documentation snapshot, not a migration.** The tables, keys, constraints, policies and storage listed here were inspected directly against the project's live Postgres catalog. It is intended to help re-create and audit a separate test environment; do **not** run a guessed re-creation script against production.
 
 ## Public app tables

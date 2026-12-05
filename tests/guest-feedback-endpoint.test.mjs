@@ -49,7 +49,7 @@ test('feedback is limited per person and household',supported,async()=>{
  for(const options of [{recent:20},{total:1000}]){const app=endpoint(options);assert.equal((await app.handler(request())).status,429);assert.equal(app.writes.length,0);}
 });
 test('feedback limits and insertion run under a service-only transaction lock',()=>{
- const sql=readFileSync(new URL('../supabase/search-feedback.sql',import.meta.url),'utf8');
+ const sql=readFileSync(new URL('../supabase/migrations/20261104180736_add_family_search_feedback.sql',import.meta.url),'utf8');
  assert.match(sql,/security invoker/i);
  assert.match(sql,/pg_advisory_xact_lock/i);
  assert.match(sql,/revoke all on function public\.pc_submit_search_feedback\(uuid,text,text,text\) from public, anon, authenticated/i);
