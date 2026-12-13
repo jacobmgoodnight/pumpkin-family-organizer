@@ -1,0 +1,39 @@
+{
+  "files": {
+    "pdfjs/LICENSE": "sha256-DVQuDIgE45qn836wDaWnYhSdxoLXgpRRKH4RuTjpRZQ=",
+    "pdfjs/pdf-4.10.38.min.js": "sha256-J/wqBXoA+SpDNK0G4X29clmRKVTp+392QAvMpf0ZCpw=",
+    "pdfjs/pdf.worker-4.10.38.min.js": "sha256-G6oYRMicgKWyeXyRbnWrKSVL5G2OnLU8tjZNeq2EvjY=",
+    "supabase-js/LICENSE": "sha256-M03Wgg4urqsgZOfFkAG4EFZnKKKKQafB2/abvuF9CTY=",
+    "supabase-js/supabase-js-2.57.0.js": "sha256-wK9RLMHCNdoEeNfYSESfKviLKkJRwMUlNlQlgYlKj6Q="
+  },
+  "packages": {
+    "@napi-rs/canvas": "0.1.100",
+    "@napi-rs/canvas-android-arm64": "0.1.100",
+    "@napi-rs/canvas-darwin-arm64": "0.1.100",
+    "@napi-rs/canvas-darwin-x64": "0.1.100",
+    "@napi-rs/canvas-linux-arm-gnueabihf": "0.1.100",
+    "@napi-rs/canvas-linux-arm64-gnu": "0.1.100",
+    "@napi-rs/canvas-linux-arm64-musl": "0.1.100",
+    "@napi-rs/canvas-linux-riscv64-gnu": "0.1.100",
+    "@napi-rs/canvas-linux-x64-gnu": "0.1.100",
+    "@napi-rs/canvas-linux-x64-musl": "0.1.100",
+    "@napi-rs/canvas-win32-arm64-msvc": "0.1.100",
+    "@napi-rs/canvas-win32-x64-msvc": "0.1.100",
+    "@supabase/auth-js": "2.71.1",
+    "@supabase/functions-js": "2.4.5",
+    "@supabase/node-fetch": "2.6.15",
+    "@supabase/postgrest-js": "1.21.3",
+    "@supabase/realtime-js": "2.15.4",
+    "@supabase/storage-js": "2.11.0",
+    "@supabase/supabase-js": "2.57.0",
+    "@types/node": "26.6.12",
+    "@types/phoenix": "1.6.8",
+    "@types/ws": "8.18.2",
+    "pdfjs-dist": "4.10.38",
+    "tr46": "0.0.3",
+    "undici-types": "8.9.0",
+    "webidl-conversions": "3.0.1",
+    "whatwg-url": "5.0.0",
+    "ws": "8.23.2"
+  }
+}

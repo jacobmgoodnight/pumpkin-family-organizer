@@ -382,7 +382,7 @@ actions.append(importBtn,webBtn,libraryTools);
    try{
      if(originalFile.type==="application/pdf"&&!previewFile){
        formStatus.textContent="Creating a thumbnail from the PDF's first page…";
-       try{previewFile=await (await import("./pdf-preview.js")).makePdfThumbnail(originalFile);}
+       try{previewFile=await (await import("./pdf-preview.js?v=20261213a")).makePdfThumbnail(originalFile);}
        catch(error){console.warn("PDF preview unavailable",error);formStatus.textContent="PDF thumbnail unavailable. Importing with a placeholder; you can replace the preview later.";}
      }
      let p=await put(previewFile,id,"preview",imageTypes);if(p)uploaded.push(p);
