@@ -1,7 +1,7 @@
 // First-page preview for a PDF selected by the user, rendered locally in the browser.
 // Deferred import: no PDF renderer is downloaded until an import needs it.
-const moduleUrl="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
-const workerUrl="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+const moduleUrl=new URL("./vendor/pdfjs/pdf-4.10.38.min.js",import.meta.url).href;
+const workerUrl=new URL("./vendor/pdfjs/pdf.worker-4.10.38.min.js",import.meta.url).href;
 let cached;
 export async function makePdfThumbnail(file){
  if(file?.type!=="application/pdf"||file.size<1||file.size>20*1024*1024)throw Error("PDF must be between 1 byte and 20 MB.");

@@ -1,0 +1,14 @@
+{
+  "name": "pumpkin-vendor-build",
+  "private": true,
+  "type": "module",
+  "description": "Pinned third-party browser libraries copied into vendor/. Run: npm ci && node build.mjs",
+  "devDependencies": {
+    "@supabase/supabase-js": "2.57.0",
+    "pdfjs-dist": "4.10.38",
+    "esbuild": "0.25.10"
+  },
+  "overrides": {
+    "@supabase/storage-js": "2.11.0"
+  }
+}

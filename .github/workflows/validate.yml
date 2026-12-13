@@ -50,3 +50,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Rebuild the self-hosted libraries from their pinned lockfile and check they match
+        run: |
+          cd scripts/vendor
+          npm ci --no-audit --no-fund
+          node build.mjs
+          cd ../..
+          git diff --exit-code -- vendor/
+          test -z "$(git status --porcelain -- vendor/)"

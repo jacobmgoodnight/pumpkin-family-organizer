@@ -124,7 +124,7 @@ async function journey(page,driver,variant=''){
    if(pathname==='/index.html')data=Buffer.from(allowTestDrivers(data.toString()).replace('</body>',driver+'</body>'));
    if(pathname==='/guest.html')data=Buffer.from(allowTestDrivers(data.toString()).replace('<script type="module" src="guest.js',guestSetup+'<script type="module" src="guest.js').replace('</body>',driver+'</body>'));
    if(pathname==='/family-sync.js'){
-    let source=data.toString().replace('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm','./mock-supabase.js');
+    let source=data.toString().replace('./vendor/supabase-js/supabase-js-2.57.0.js','./mock-supabase.js');
     if(variant)source=source.replace('let client=null,owner=null','let client=null,owner="test-owner"').replace(/\.\/builtin-originals\.js\?v=[a-z0-9]+/,'./mock-builtin.js');
     data=Buffer.from(source);
    }

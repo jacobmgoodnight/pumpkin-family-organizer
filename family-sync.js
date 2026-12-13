@@ -349,7 +349,7 @@ if(!cfg||!bridge||!/^https:\/\//.test(cfg.url)||!/^sb_publishable_/.test(cfg.pub
  async function start(){
    ui(false);
    try{
-     const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm');
+     const mod=await import('./vendor/supabase-js/supabase-js-2.57.0.js');
      client=mod.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
      import('./family-invites.js?v=20261115a').then(module=>module.init({
        getClient:()=>client,getOwner:()=>owner,bridge,settings:accountSettings
@@ -638,7 +638,7 @@ if(!cfg||!bridge||!/^https:\/\//.test(cfg.url)||!/^sb_publishable_/.test(cfg.pub
    if(!failed)uploadDetails.open=false;
  });
  start();
- import('./family-features.js?v=20261106a').then(mod=>mod.init({getClient:()=>client,getOwner:()=>owner,bridge})).catch(e=>console.error('Family library unavailable:',e));
+ import('./family-features.js?v=20261213a').then(mod=>mod.init({getClient:()=>client,getOwner:()=>owner,bridge})).catch(e=>console.error('Family library unavailable:',e));
  import('./search-corrections.js?v=20261104a').then(mod=>mod.init({getClient:()=>client,getOwner:()=>owner,bridge})).catch(e=>console.error('Search corrections unavailable:',e));
  import('./search-suggestions.js?v=20261029c').then(mod=>mod.init()).catch(e=>console.error('Local search suggestions unavailable:',e));
 }
